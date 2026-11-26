@@ -1,21 +1,30 @@
 import spiderman from "../../image/download.png";
+import { HANG, RESTING_PATH, SCENE } from "./physics-config";
 
 const spokes = Array.from({ length: 14 }, (_, index) => index);
 const rings = [90, 150, 210, 270, 330];
+const REST_TRANSFORM = `translate(${HANG.x - SCENE.rest.x} ${
+  HANG.y - SCENE.rest.y
+}) rotate(0 ${SCENE.rest.x} ${SCENE.rest.y})`;
 
 export function HeroSceneArt({
+  svgRef,
   characterRef,
-  bounceRef,
   stringPathRef,
   stringGlowRef,
-  flashRef,
-  onSwing,
+  dragging,
+  interactive,
+  handlers,
 }) {
+  const cursor = !interactive ? "default" : dragging ? "grabbing" : "grab";
+
   return (
     <svg
+      ref={svgRef}
       viewBox="0 0 640 900"
       preserveAspectRatio="xMidYMin meet"
       className="relative h-full w-full overflow-visible"
+      overflow="visible"
       aria-hidden="true"
       focusable="false"
     >
@@ -28,14 +37,14 @@ export function HeroSceneArt({
         <linearGradient
           id="scene-string"
           x1="320"
-          y1="-20"
+          y1="-24"
           x2="320"
-          y2="250"
+          y2="222"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#F5F5F5" stopOpacity="0.1" />
-          <stop offset="0.5" stopColor="#F5F5F5" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#E62429" stopOpacity="0.8" />
+          <stop stopColor="#F5F5F5" stopOpacity="0.5" />
+          <stop offset="0.5" stopColor="#F5F5F5" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#E62429" stopOpacity="1" />
         </linearGradient>
         <filter id="scene-blur" x="-60%" y="-60%" width="220%" height="220%">
           <feGaussianBlur stdDeviation="22" />
@@ -99,35 +108,22 @@ export function HeroSceneArt({
         <circle cx="560" cy="620" r="1.2" fill="#F5F5F5" />
       </g>
 
-      <g
-        stroke="#F5F5F5"
-        strokeWidth="1"
-        opacity="0.5"
-        filter="url(#scene-soft-glow)"
-      >
-        <path
-          d="M320-16C320 40 320 140 320 244"
-          stroke="#E62429"
-          strokeWidth="4"
-          opacity="0.12"
-        />
+      <g fill="none">
         <path
           ref={stringGlowRef}
-          d="M320-18C320 72 320 162 320 250"
+          d={RESTING_PATH}
           stroke="#E62429"
-          strokeWidth="5"
-          opacity="0.16"
-          fill="none"
+          strokeWidth="6"
+          strokeLinecap="round"
+          opacity="0.3"
+          filter="url(#scene-soft-glow)"
         />
         <path
           ref={stringPathRef}
-          d="M320-18C320 72 320 162 320 250"
+          d={RESTING_PATH}
           stroke="url(#scene-string)"
-          strokeWidth="1.4"
-          fill="none"
-          pathLength={1}
-          strokeDasharray="1"
-          strokeDashoffset="0"
+          strokeWidth="1.8"
+          strokeLinecap="round"
         />
       </g>
 
@@ -143,33 +139,29 @@ export function HeroSceneArt({
         />
       </g>
 
-      <circle
-        ref={flashRef}
-        cx="320"
-        cy="250"
-        r="18"
-        fill="none"
-        stroke="#E62429"
-        strokeWidth="1.5"
-        opacity="0"
-      />
-
-      <g ref={characterRef} transform="translate(0 0) rotate(0 320 250)">
-        <g ref={bounceRef}>
-          <g
-            transform="translate(320 250)"
-            onPointerDown={onSwing}
-            style={{ cursor: "pointer" }}
-          >
-            <image
-              href={spiderman.src}
-              x="-280"
-              y="-140"
-              width="630"
-              height="630"
-              preserveAspectRatio="xMidYMin meet"
-            />
-          </g>
+      <g ref={characterRef} transform={REST_TRANSFORM}>
+        <g
+          transform="translate(320 250)"
+          style={{ cursor, touchAction: interactive ? "none" : "auto" }}
+          {...handlers}
+        >
+          <rect
+            x="-150"
+            y="-150"
+            width="380"
+            height="660"
+            fill="transparent"
+            pointerEvents="all"
+          />
+          <image
+            href={spiderman.src}
+            x="-280"
+            y="-140"
+            width="630"
+            height="630"
+            preserveAspectRatio="xMidYMin meet"
+            pointerEvents="none"
+          />
         </g>
       </g>
     </svg>
