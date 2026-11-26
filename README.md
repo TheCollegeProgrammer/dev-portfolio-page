@@ -26,6 +26,30 @@ The site pairs an editorial, high-contrast visual system with an interactive her
 - Accessibility: skip link, semantic landmarks, focus styles, keyboard-friendly interactions, and `prefers-reduced-motion` support
 - Generated project previews, favicon, Apple icon, OG cover, and resume PDF
 
+## Hero physics
+
+The hero is a small polar elastic-pendulum simulation, not a canned animation. It tracks the rope angle, angular velocity, rope length, and radial velocity, then integrates them with a fixed `1/240 s` timestep so the motion is frame-rate independent.
+
+- **Gravity and tension.** Gravity pulls the figure down, while the rope acts as a spring above its natural length with damping. A taut rope renders straight; a slack rope sags along a quadratic curve controlled by `ropeBending`.
+- **Momentum and damping.** Releasing a drag keeps the angular and radial velocity (clamped for safety), so the swing carries through and decays instead of snapping back.
+- **Body rotation.** The figure rotates about the hand to follow the rope angle with angular-velocity lag and a smoothed response, so the body trails the swing with inertia. Rotation is converted from radians to degrees at render time because SVG `rotate()` expects degrees.
+- **Limits.** A soft stop engages at `70 degrees`, a hard cap sits at `82 degrees`, and the rope length is clamped between `40%` and `114%` of its natural length. A soft radial limit protects the slack end.
+- **Attachment.** The simulation owns one bob position; the character transform and the web path both read it, so the web always ends exactly at the hand.
+
+| Derived value | Value |
+| --- | --- |
+| Reference rope length | `143` |
+| Natural length | `219.27` (`117 x 268/143`) |
+| Rest length | `220.58` |
+| Spring stiffness | `996` |
+| Spring damping | `72.59` |
+| Air damping | `1.43` |
+| Max / min length | `249.97` / `87.71` |
+| Soft / hard angle | `70` / `82` degrees |
+| Timestep | `1/240 s` |
+
+`src/components/hero/physics-config.js` is the single source of truth. `PHYSICS_CONFIG` keeps the authored values unchanged; the file derives the working units (gravity, spring, air damping, pointer servo gains, limits, and the fixed step). `src/components/hero/spider-physics.js` applies that model, `use-spider-scene.js` owns the loop and pointer input, and `hero-scene-art.jsx` renders the always-visible web.
+
 ## Stack
 
 | Layer | Tools |
