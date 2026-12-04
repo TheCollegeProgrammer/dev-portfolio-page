@@ -45,9 +45,7 @@ export function ProjectCard({ project }) {
           />
         )}
 
-        {previewKey === "spotify" ? (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20" style={{background:"linear-gradient(to top, var(--color-background) 0%, var(--color-background) 85%, transparent 100%)"}}/>
-        ) : null}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24" style={{background:"linear-gradient(to top, var(--color-background) 0%, var(--color-background) 78%, transparent 100%)"}}/>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between p-4 sm:p-5">
           <span className="rounded-full border border-white/10 bg-background/50 px-2.5 py-1 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-ink/80 backdrop-blur-sm">
@@ -58,7 +56,7 @@ export function ProjectCard({ project }) {
           </span>
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 p-4 pb-11 sm:p-5 sm:pb-12">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 p-4 pb-14 sm:p-5 sm:pb-14">
           <div>
             {project.year ? (
               <p className="font-mono text-[0.52rem] uppercase tracking-[0.24em] text-white/50">
@@ -80,7 +78,7 @@ export function ProjectCard({ project }) {
           <h3 className="font-display text-[clamp(1.55rem,3.2vw,2.2rem)] font-medium uppercase leading-none tracking-[-0.02em] text-ink">
             {project.title}
           </h3>
-          <span className="mt-1 hidden font-mono text-[0.52rem] uppercase tracking-[0.2em] text-muted/40 sm:block">
+          <span className="mt-1 hidden font-mono text-[0.52rem] uppercase tracking-[0.2em] text-muted/40 lg:block">
             {project.category}
           </span>
         </div>
@@ -96,17 +94,17 @@ export function ProjectCard({ project }) {
         </div>
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-5">
-          <button type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} aria-controls={panelId} className="group/button inline-flex items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink">
+          <button type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} aria-controls={panelId} className="group/button inline-flex min-h-11 items-center gap-2 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink">
             {expanded ? "Close details" : "Project details"}
             <ChevronDown className={cn("h-3.5 w-3.5 text-brand transition-transform duration-300", expanded && "rotate-180")}/>
           </button>
 
           <div className="flex items-center gap-4">
-            {project.links.github ? (<a href={project.links.github} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink">
+            {project.links.github ? (<a href={project.links.github} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink">
                 <GithubIcon className="h-3.5 w-3.5"/>
                 Source
               </a>) : null}
-            {project.links.live ? (<a href={project.links.live} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink">
+            {project.links.live ? (<a href={project.links.live} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink">
                 Live
                 <ArrowUpRight className="h-3.5 w-3.5"/>
               </a>) : null}
@@ -135,7 +133,7 @@ export function ProjectCard({ project }) {
                   </li>))}
               </ul>
 
-              {project.links.live ? (<a href={project.links.live} target="_blank" rel="noreferrer noopener" className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-2 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-brand transition-colors hover:bg-brand/20">
+              {project.links.live ? (<a href={project.links.live} target="_blank" rel="noreferrer noopener" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-2 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-brand transition-colors hover:bg-brand/20">
                   Visit live project
                   <ArrowUpRight className="h-3 w-3"/>
                 </a>) : (<p className="mt-6 font-mono text-[0.52rem] uppercase tracking-[0.18em] text-muted/50">

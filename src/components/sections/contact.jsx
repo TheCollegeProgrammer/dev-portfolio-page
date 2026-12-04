@@ -55,19 +55,19 @@ export function Contact() {
         <WebDivider className="mt-14 lg:mt-20"/>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <Reveal>
-              <div className="flex items-start gap-3 rounded-md border border-line bg-surface/35 p-5">
-                <span className="relative mt-1 flex h-2 w-2 shrink-0">
+              <div className="flex min-w-0 items-start gap-3 rounded-md border border-line bg-surface/35 p-5">
+                <span className="relative mt-1 flex h-2 w-2 shrink-0" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"/>
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"/>
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-medium text-ink">
                     {siteConfig.availability}
                   </p>
-                  <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-muted/60">
-                    <MapPin className="h-3 w-3"/>
+                  <p className="mt-1.5 flex min-w-0 flex-wrap items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-muted/60">
+                    <MapPin className="h-3 w-3 shrink-0"/>
                     {siteConfig.location} · Remote friendly
                   </p>
                 </div>
@@ -114,7 +114,7 @@ export function Contact() {
             </Reveal>
           </div>
 
-          <Reveal y={36} delay={0.08}>
+          <Reveal y={36} delay={0.08} className="min-w-0">
             <ContactForm />
           </Reveal>
         </div>

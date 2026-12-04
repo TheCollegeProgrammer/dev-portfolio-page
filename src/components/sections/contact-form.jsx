@@ -54,7 +54,7 @@ export function ContactForm() {
     };
     const isSubmitting = status === "submitting";
     const notConfigured = feedback?.code === "EMAIL_NOT_CONFIGURED";
-    return (<form onSubmit={handleSubmit(onSubmit)} noValidate className="relative rounded-md border border-line bg-surface/40 p-6 sm:p-8">
+    return (<form onSubmit={handleSubmit(onSubmit)} noValidate className="relative min-w-0 rounded-md border border-line bg-surface/40 p-6 sm:p-8">
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="font-mono text-[0.55rem] uppercase tracking-[0.24em] text-brand">
@@ -143,7 +143,7 @@ export function ContactForm() {
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand"/>
             <div className="text-[0.78rem] leading-relaxed text-muted">
               <p>{feedback.message}</p>
-              <a href={siteConfig.socials.email} className="link-underline mt-2 inline-block font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink">
+              <a href={siteConfig.socials.email} className="link-underline mt-2 inline-flex min-h-11 items-center font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink">
                 {siteConfig.email}
               </a>
             </div>

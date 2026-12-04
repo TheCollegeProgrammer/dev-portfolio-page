@@ -102,22 +102,22 @@ export function Navbar() {
             ? "border-b border-line bg-background/72 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent")}>
         <div className="container-page flex h-20 items-center justify-between gap-6">
-          <a href="#home" onClick={onNavClick("home")} className="group flex items-center gap-3" aria-label="Devansh — back to top">
+          <a href="#home" onClick={onNavClick("home")} className="group flex min-h-11 shrink-0 items-center gap-3" aria-label="Devansh — back to top">
             <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.025] transition-colors duration-300 group-hover:border-brand/60">
               <BrandMark className="h-6 w-6 text-ink transition-transform duration-500 group-hover:-rotate-12"/>
             </span>
             <span className="flex flex-col">
-              <span className="font-display text-sm font-semibold uppercase tracking-[0.24em] text-ink">
+              <span className="whitespace-nowrap font-display text-sm font-semibold uppercase tracking-[0.24em] text-ink">
                 Devansh
               </span>
-              <span className="font-mono text-[0.55rem] uppercase tracking-[0.28em] text-muted">
+              <span className="whitespace-nowrap font-mono text-[0.55rem] uppercase tracking-[0.28em] text-muted">
                 Portfolio / 26
               </span>
             </span>
           </a>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
-            {navigation.map((item) => (<a key={item.id} href={`#${item.id}`} onClick={onNavClick(item.id)} aria-current={active === item.id ? "page" : undefined} className={cn("group relative rounded-full px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] transition-colors duration-300", active === item.id
+            {navigation.map((item) => (<a key={item.id} href={`#${item.id}`} onClick={onNavClick(item.id)} aria-current={active === item.id ? "page" : undefined} className={cn("group relative inline-flex min-h-11 items-center rounded-full px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] transition-colors duration-300", active === item.id
                 ? "text-ink"
                 : "text-muted hover:text-ink")}>
                 {item.label}
@@ -128,20 +128,20 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <span className="flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">
-              <span className="relative flex h-1.5 w-1.5">
+            <span className="hidden items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted xl:flex">
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"/>
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"/>
               </span>
               Available
             </span>
-            <a href="#contact" onClick={onNavClick("contact")} className={buttonVariants({ variant: "outline", size: "sm" })}>
+            <a href="#contact" onClick={onNavClick("contact")} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "min-h-11 whitespace-nowrap")}>
               Let&apos;s Talk
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/>
             </a>
           </div>
 
-          <button ref={toggleRef} type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.025] text-ink transition-colors hover:border-brand/50 lg:hidden">
+          <button ref={toggleRef} type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="relative flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/[0.025] text-ink transition-colors hover:border-brand/50 lg:hidden">
             {open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}
           </button>
         </div>
@@ -165,7 +165,7 @@ export function Navbar() {
               </nav>
             </div>
 
-            <div data-menu-item className="mt-10 flex items-center justify-between border-t border-line pt-6">
+            <div data-menu-item className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
               <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted">
                 {`Nagpur, IN · 21.14° N`}
               </span>

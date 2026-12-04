@@ -21,7 +21,7 @@ export function Projects() {
                 Four builds spanning full-stack products, applied AI, and data.
                 Each one taught me something the last one couldn&apos;t.
               </p>
-              <a href={siteConfig.socials.github} target="_blank" rel="noreferrer noopener" className="group inline-flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink">
+              <a href={siteConfig.socials.github} target="_blank" rel="noreferrer noopener" className="group inline-flex min-h-11 items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink">
                 <GithubIcon className="h-3.5 w-3.5"/>
                 All repositories
                 <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"/>

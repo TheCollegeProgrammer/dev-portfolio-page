@@ -152,7 +152,7 @@ export function Hero() {
             <span className="h-px w-6 bg-line"/>
             {socialLinks.map((social) => {
             const Icon = social.icon;
-            return (<a key={social.label} href={social.href} target={social.external ? "_blank" : undefined} rel={social.external ? "noreferrer noopener" : undefined} className="group flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink">
+            return (<a key={social.label} href={social.href} target={social.external ? "_blank" : undefined} rel={social.external ? "noreferrer noopener" : undefined} className="group flex min-h-11 items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink">
                   <Icon className="h-3.5 w-3.5 text-muted/70 transition-colors group-hover:text-brand"/>
                   {social.label}
                   <ArrowUpRight className="h-2.5 w-2.5 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"/>

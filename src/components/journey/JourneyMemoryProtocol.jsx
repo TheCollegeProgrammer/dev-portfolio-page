@@ -195,10 +195,11 @@ const CSS = `
   .jm-row{justify-content:flex-start;min-height:0;padding:0 0 48px}
   .jm-row:last-child{padding-bottom:0}
   .jm-card{margin-left:40px;width:calc(100% - 40px);padding:20px}
-  .jm-left .jm-card,.jm-right .jm-card{text-align:left;--shift:12px}
+  .jm-left .jm-card,.jm-right .jm-card{text-align:left;--shift:0px}
   .jm-left .jm-tags{justify-content:flex-start}
   .jm-left .jm-link,.jm-right .jm-link{left:8px;right:auto;transform-origin:left;width:32px}
   .jm-link{width:32px}
+  .jm-canvas{left:-22px;right:0;width:calc(100% + 22px)}
 }
 @media(prefers-reduced-motion:reduce){.jm-root *{transition:none!important;animation:none!important}.jm-card{transform:none!important}.jm-root .jm-surface,.jm-root .jm-typed,.jm-root .jm-tag{opacity:1!important}.jm-canvas{display:none}}
 `;
