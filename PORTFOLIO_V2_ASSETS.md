@@ -64,7 +64,21 @@ carousel: { interval: 4500 },
 - `links.github` and `links.live` hide their buttons when `null`. TheGridExperience currently has both set to `null`; add real URLs only when available.
 - `year` hides when `null`. TheGridExperience currently uses `null`; set the real year when known.
 
-## 3. Spider particle emblem
+## 3. Skill icons
+
+| Item | Path |
+| --- | --- |
+| Component | `src/components/skills/ToolkitLivingCards.jsx` (supplied) |
+| Reference | `reff/ToolkitLivingCards.jsx` |
+| Config | `TOOLKIT` at the top of the component |
+| Icons | `public/images/skills/` |
+| License | `public/images/skills/LICENSE` |
+
+Icons are vendored from Devicon `v2.17.0` with the upstream directory layout. The Skills section passes `iconBase="/images/skills/"`, so keep replacement files on the same paths.
+
+Devicon does not provide the referenced GSAP or Cloudinary files. Those tags use the component's text fallback, as do Power BI, Gemini AI, Chart.js, Seaborn, JWT, ESP32, REST APIs, and SQL. Add verified local assets under `public/images/skills/verified/` and pass them through `logoOverrides` only after confirming their usage terms.
+
+## 4. Spider particle emblem
 
 | Item | Path |
 | --- | --- |
@@ -88,7 +102,7 @@ The active component is the exact reference implementation and uses inline vecto
 
 The effect respects `prefers-reduced-motion` with a static emblem, pauses offscreen and in hidden tabs, and exposes a keyboard/tap toggle.
 
-## 4. Journey Memory Protocol
+## 5. Journey Memory Protocol
 
 | Item | Path |
 | --- | --- |
@@ -99,11 +113,11 @@ The effect respects `prefers-reduced-motion` with a static emblem, pauses offscr
 
 There are no external Journey assets. The six supplied milestones reconstruct one visible card at a time through inline Canvas 2D border particles, terminal typing, staggered tags, and subtle completed-card magnetic hover. Completed milestones stay readable and do not replay. Reduced motion renders the full timeline as a static list with canvases hidden. The activation scheduler chooses the visible milestone nearest the viewport center; this keeps rapid jumps targeting the intended card instead of queuing intermediates.
 
-## 5. Verify
+## 6. Verify
 
 ```bash
 npm run lint
 npm run build
 ```
 
-After adding assets, reload the site and check the About portrait, each project card, the Journey timeline, the contact emblem, and the existing contact form. Do not push without approval.
+After adding assets, reload the site and check the About portrait, each project card, the Skills toolkit, the Journey timeline, the contact emblem, and the existing contact form. Do not push without approval.

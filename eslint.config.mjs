@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     files: [
       "src/components/projects/F1RacingTelemetry.jsx",
       "src/components/projects/SpotifyDataReconstruction.jsx",
+      "src/components/skills/ToolkitLivingCards.jsx",
     ],
     rules: {
       "@next/next/no-img-element": "off",

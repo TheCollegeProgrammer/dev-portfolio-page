@@ -22,6 +22,7 @@ The site pairs an editorial, high-contrast visual system with an interactive her
 - About, selected projects, skills, journey timeline, and contact sections
 - Animated About portrait support for PNG, WebP, animated WebP, GIF, MP4, and WebM, with a branded fallback until the real asset arrives
 - Expandable project cards with project-specific motion previews, stack, highlights, repository, and live links
+- Living toolkit cards with six Canvas illustrations, brand-color tag reveals, and local technology logos
 - Interactive spider particle emblem in Contact: drifting particles assemble into an inline vector Spider silhouette on hover, focus, or tap, then disperse; repeat formations cycle Spider, Mask, and Web
 - Journey V2 Memory Protocol: six milestones reconstruct one at a time through particle border assembly, terminal typing, staggered tags, and subtle magnetic card hover
 - Contact form with React Hook Form + Zod validation and an honest delivery state
@@ -33,6 +34,7 @@ The site pairs an editorial, high-contrast visual system with an interactive her
 
 - **About media.** `src/lib/data/about-media.js` is the single config for the portrait asset; `src/components/about/profile-media.jsx` renders images or video, preserves aspect ratio, plays video only while visible, and falls back to the branded placeholder when `src` is `null` or the asset fails.
 - **Project motion previews.** Tripzy uses the supplied `src/components/projects/TripzyTravelAnimation.jsx` SVG sequence through `TripzyTravelPreview.jsx`; TheGridExperience and Spotify Analytics use the supplied `F1RacingTelemetry.jsx` and `SpotifyDataReconstruction.jsx` components directly; RIO uses the shared `src/components/projects/ProjectMotionPreview.jsx` Canvas implementation. Tripzy and RIO show their screenshot by default, play on hover or keyboard focus, then return to it. F1 runs continuously at redline while hovered and decelerates smoothly on exit; Spotify hides its cover during reconstruction and restores it only after the reverse collapse completes. Touch devices use each preview's play/stop button. Reduced motion skips playback, and offscreen or hidden previews pause.
+- **Living toolkit.** `src/components/skills/ToolkitLivingCards.jsx` is the supplied six-card Canvas toolkit. Frontend assembly, API request/response signals, terminal typing, database scanning, neural signals, and Git branch merges run while hovered, reverse on exit, and resume from current progress. Logos are vendored from Devicon v2.17.0 under `public/images/skills/`; missing or unverified brand marks use honest text badges. Keyboard, touch, reduced motion, offscreen, and hidden-tab states are handled without another animation library.
 - **Contact particles.** `src/components/contact/spider-particle-canvas.jsx` is the exact implementation from `reff/SpiderParticleCanvasV2.jsx`. It owns the Canvas 2D simulation, inline `Path2D` silhouettes, stagger, trails, lock flash, interaction, and lifecycle. Idle particles drift and assemble into Spider, Mask, or Web on hover, focus, or tap, then disperse. The effect uses no external particle asset, caps DPR at 2, pauses offscreen and in hidden tabs, and renders a static emblem under reduced motion. Tune the `CONFIG` object at the top of the component.
 - **Journey Memory Protocol.** `src/components/journey/JourneyMemoryProtocol.jsx` is the supplied timeline implementation. Its six milestones reconstruct one visible card at a time through Canvas 2D border particles, lock flashes, terminal typing with scrambling, staggered tags, and magnetic hover. Completed cards stay readable and do not replay on reverse scroll. Content lives in `JOURNEY_MILESTONES`; animation timing and density live in `JOURNEY_CONFIG`. The activation scheduler selects the visible milestone nearest the viewport center so rapid jumps reconstruct the target instead of queuing intermediates; particle and typing logic are otherwise unchanged.
 
@@ -87,6 +89,7 @@ src/
     hero/              Spider-Man artwork, elastic-pendulum scene, and helpers
     layout/            Navbar, footer, smooth scroll provider
     sections/          Hero, about, projects, skills, journey, contact
+    skills/            Living toolkit cards and Canvas illustrations
     ui/                Buttons, headings, project cards, social icons, reveals
   lib/
     data/              Projects, skills, and about media content
@@ -96,6 +99,7 @@ public/
   assets/projects/     Optimized fallback project previews
   images/about/        About character asset + guide
   images/projects/     Real project screenshots + guides
+  images/skills/       Vendored Devicon technology logos + license
   og.png               Social share cover
   resume.pdf           Downloadable resume
 ```
@@ -160,6 +164,7 @@ Any Node.js host that supports Next.js 16 works as well. Run `npm run build` fol
 - Update projects in `src/lib/data/projects.js`; keep repository and live URLs accurate.
 - Add the About character to `public/images/about/` and set `src` in `src/lib/data/about-media.js`. Leave `src: null` for the branded placeholder.
 - Add real project screenshots to `public/images/projects/<slug>/` and register them in the project's `images` array. Existing fallbacks live in `public/assets/projects/`; replace source artwork in `public/assets/projects/src/` and run `npm run assets` to regenerate them.
+- Technology logos live under `public/images/skills/` with the Devicon directory layout. Add verified brand assets through `logoOverrides`; do not point a tag at a missing file.
 - The contact particle effect is the exact `reff/SpiderParticleCanvasV2.jsx` implementation copied to `src/components/contact/spider-particle-canvas.jsx`; tune `CONFIG` and the inline shape arrays there. No external particle silhouette asset is required.
 - Replace the hero artwork at `src/image/download.png` with an image you have the rights to use.
 - Edit the resume data in `scripts/generate-resume.mjs` and run `npm run resume`.
