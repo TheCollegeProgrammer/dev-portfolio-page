@@ -1,12 +1,6 @@
 export const aboutMedia = {
-  src: null,
-  type: "image",
-  alt: "Animated illustration of Devansh working",
+  src: "/images/about/neon-spider-coder-avatar.png",
+  alt: "Neon Spider Coder avatar of Devansh wearing headphones and a red spider hoodie, surrounded by coding doodles",
   objectFit: "contain",
   objectPosition: "center",
-  autoplay: true,
-  loop: true,
-  muted: true,
-  poster: null,
-  reducedMotionSrc: null,
 };
