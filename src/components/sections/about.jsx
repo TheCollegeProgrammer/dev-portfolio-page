@@ -1,4 +1,5 @@
 import { BrainCircuit, Code2, Compass, GraduationCap } from "lucide-react";
+import { ProfileMedia } from "@/components/about/profile-media";
 import { Crosshair, WebCorner } from "@/components/art/web-patterns";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -115,33 +116,21 @@ export function About() {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_32%,rgba(230,36,41,0.2),transparent_58%)]"/>
                 <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]"/>
 
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative flex h-48 w-48 items-center justify-center rounded-full border border-white/10 sm:h-56 sm:w-56">
-                    <div className="absolute inset-5 rounded-full border border-brand/15"/>
-                    <div className="absolute inset-10 rounded-full border border-white/[0.06]"/>
-                    <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white/[0.05]"/>
-                    <div className="absolute top-1/2 h-px w-full -translate-y-1/2 bg-white/[0.05]"/>
-                    <span className="relative font-display text-[6rem] font-medium leading-none text-ink/[0.08] sm:text-[7rem]">
-                      D
-                    </span>
-                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[0.5rem] uppercase tracking-[0.32em] text-brand/80">
-                      Self / 2026
-                    </div>
-                  </div>
-                </div>
+                <ProfileMedia />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent"/>
 
                 <Crosshair className="absolute left-5 top-5 h-6 w-6 text-white/20"/>
-                <div className="absolute inset-x-5 bottom-5 flex items-end justify-between">
+                <div className="pointer-events-none absolute inset-x-5 bottom-5 flex items-end justify-between">
                   <div>
-                    <p className="font-mono text-[0.52rem] uppercase tracking-[0.24em] text-muted/60">
-                      Portrait slot
+                    <p className="font-mono text-[0.52rem] uppercase tracking-[0.24em] text-muted/70">
+                      Portrait
                     </p>
-                    <p className="mt-1 font-display text-sm font-medium uppercase tracking-[0.16em] text-ink/80">
+                    <p className="mt-1 font-display text-sm font-medium uppercase tracking-[0.16em] text-ink/85">
                       Devansh Avchat
                     </p>
                   </div>
-                  <span className="font-mono text-[0.5rem] uppercase tracking-[0.2em] text-muted/40">
-                    Replace in code
+                  <span className="font-mono text-[0.5rem] uppercase tracking-[0.2em] text-muted/50">
+                    Nagpur, IN
                   </span>
                 </div>
               </div>
