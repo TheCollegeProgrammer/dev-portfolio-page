@@ -20,11 +20,23 @@ The site pairs an editorial, high-contrast visual system with an interactive her
 - Responsive hero with GSAP entrance timeline and parallax
 - Scroll-spy navigation, animated mobile menu, and Lenis smooth scrolling
 - About, selected projects, skills, journey timeline, and contact sections
-- Expandable project cards with stack, highlights, repository, and live links
+- Animated About portrait support for PNG, WebP, animated WebP, GIF, MP4, and WebM, with a branded fallback until the real asset arrives
+- Expandable project cards with project-specific motion previews, stack, highlights, repository, and live links
+- Interactive spider particle emblem in Contact: drifting particles assemble into an inline vector Spider silhouette on hover, focus, or tap, then disperse; repeat formations cycle Spider, Mask, and Web
+- Journey V2 Memory Protocol: six milestones reconstruct one at a time through particle border assembly, terminal typing, staggered tags, and subtle magnetic card hover
 - Contact form with React Hook Form + Zod validation and an honest delivery state
 - Next.js metadata, JSON-LD, Open Graph image, sitemap, robots, manifest, and custom 404
 - Accessibility: skip link, semantic landmarks, focus styles, keyboard-friendly interactions, and `prefers-reduced-motion` support
 - Generated project previews, favicon, Apple icon, OG cover, and resume PDF
+
+## Interactive features (V2)
+
+- **About media.** `src/lib/data/about-media.js` is the single config for the portrait asset; `src/components/about/profile-media.jsx` renders images or video, preserves aspect ratio, plays video only while visible, and falls back to the branded placeholder when `src` is `null` or the asset fails.
+- **Project motion previews.** Tripzy uses the supplied `src/components/projects/TripzyTravelAnimation.jsx` SVG sequence through `TripzyTravelPreview.jsx`; TheGridExperience and Spotify Analytics use the supplied `F1RacingTelemetry.jsx` and `SpotifyDataReconstruction.jsx` components directly; RIO uses the shared `src/components/projects/ProjectMotionPreview.jsx` Canvas implementation. Tripzy and RIO show their screenshot by default, play on hover or keyboard focus, then return to it. F1 runs continuously at redline while hovered and decelerates smoothly on exit; Spotify hides its cover during reconstruction and restores it only after the reverse collapse completes. Touch devices use each preview's play/stop button. Reduced motion skips playback, and offscreen or hidden previews pause.
+- **Contact particles.** `src/components/contact/spider-particle-canvas.jsx` is the exact implementation from `reff/SpiderParticleCanvasV2.jsx`. It owns the Canvas 2D simulation, inline `Path2D` silhouettes, stagger, trails, lock flash, interaction, and lifecycle. Idle particles drift and assemble into Spider, Mask, or Web on hover, focus, or tap, then disperse. The effect uses no external particle asset, caps DPR at 2, pauses offscreen and in hidden tabs, and renders a static emblem under reduced motion. Tune the `CONFIG` object at the top of the component.
+- **Journey Memory Protocol.** `src/components/journey/JourneyMemoryProtocol.jsx` is the supplied timeline implementation. Its six milestones reconstruct one visible card at a time through Canvas 2D border particles, lock flashes, terminal typing with scrambling, staggered tags, and magnetic hover. Completed cards stay readable and do not replay on reverse scroll. Content lives in `JOURNEY_MILESTONES`; animation timing and density live in `JOURNEY_CONFIG`. The activation scheduler selects the visible milestone nearest the viewport center so rapid jumps reconstruct the target instead of queuing intermediates; particle and typing logic are otherwise unchanged.
+
+See [PORTFOLIO_V2_ASSETS.md](./PORTFOLIO_V2_ASSETS.md) for exact asset paths and configuration fields.
 
 ## Hero physics
 
@@ -68,22 +80,27 @@ The hero is a small polar elastic-pendulum simulation, not a canned animation. I
 src/
   app/                 App Router pages, metadata routes, API route
   components/
+    about/             About portrait media
     art/               Procedural webs and decorative SVGs
+    contact/           Spider particle canvas (Canvas 2D simulation and inline vector shapes)
+    journey/           Journey Memory Protocol timeline and animation engine
     hero/              Spider-Man artwork, elastic-pendulum scene, and helpers
     layout/            Navbar, footer, smooth scroll provider
     sections/          Hero, about, projects, skills, journey, contact
-    ui/                Buttons, headings, cards, social icons, reveals
+    ui/                Buttons, headings, project cards, social icons, reveals
   lib/
-    data/              Projects, skills, and journey content
+    data/              Projects, skills, and about media content
     site.js            Identity, links, navigation, education
 scripts/               Asset optimization and resume generation
 public/
-  assets/projects/     Optimized project previews
+  assets/projects/     Optimized fallback project previews
+  images/about/        About character asset + guide
+  images/projects/     Real project screenshots + guides
   og.png               Social share cover
   resume.pdf           Downloadable resume
 ```
 
-All editable content lives in `src/lib/site.js`, `src/lib/data/projects.js`, `src/lib/data/skills.js`, and `src/lib/data/journey.js`.
+All editable content lives in `src/lib/site.js`, `src/lib/data/projects.js`, `src/lib/data/skills.js`, and `src/lib/data/about-media.js`. Journey milestones live in `JOURNEY_MILESTONES` inside `src/components/journey/JourneyMemoryProtocol.jsx`.
 
 ## Getting started
 
@@ -141,12 +158,14 @@ Any Node.js host that supports Next.js 16 works as well. Run `npm run build` fol
 
 - Update identity, links, availability, and education in `src/lib/site.js`.
 - Update projects in `src/lib/data/projects.js`; keep repository and live URLs accurate.
-- Replace source artwork in `public/assets/projects/src/` and run `npm run assets`.
+- Add the About character to `public/images/about/` and set `src` in `src/lib/data/about-media.js`. Leave `src: null` for the branded placeholder.
+- Add real project screenshots to `public/images/projects/<slug>/` and register them in the project's `images` array. Existing fallbacks live in `public/assets/projects/`; replace source artwork in `public/assets/projects/src/` and run `npm run assets` to regenerate them.
+- The contact particle effect is the exact `reff/SpiderParticleCanvasV2.jsx` implementation copied to `src/components/contact/spider-particle-canvas.jsx`; tune `CONFIG` and the inline shape arrays there. No external particle silhouette asset is required.
 - Replace the hero artwork at `src/image/download.png` with an image you have the rights to use.
 - Edit the resume data in `scripts/generate-resume.mjs` and run `npm run resume`.
 - Replace `public/og.png` when the visual identity changes.
 
-Never publish placeholder metrics, testimonials, or links that do not exist.
+See [PORTFOLIO_V2_ASSETS.md](./PORTFOLIO_V2_ASSETS.md) for exact paths, config fields, and fallback behavior. Never publish placeholder metrics, testimonials, or links that do not exist.
 
 ## License
 
