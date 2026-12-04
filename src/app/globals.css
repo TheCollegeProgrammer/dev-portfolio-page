@@ -59,6 +59,15 @@
   }
 }
 
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @layer base {
   * {
     scrollbar-width: thin;
@@ -272,6 +281,10 @@
 
   .field[aria-invalid="true"] {
     border-color: rgba(230, 36, 41, 0.8);
+  }
+
+  .spotify-data-preview button {
+    z-index: 30;
   }
 }
 

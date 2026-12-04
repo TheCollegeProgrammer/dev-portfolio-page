@@ -10,7 +10,18 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "reff/**",
   ]),
+  {
+    files: [
+      "src/components/projects/F1RacingTelemetry.jsx",
+      "src/components/projects/SpotifyDataReconstruction.jsx",
+    ],
+    rules: {
+      "@next/next/no-img-element": "off",
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

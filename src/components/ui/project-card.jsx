@@ -1,18 +1,55 @@
 "use client";
 import { useId, useState } from "react";
-import Image from "next/image";
 import { ArrowUpRight, Check, ChevronDown, MoveUpRight } from "lucide-react";
+import ProjectMotionPreview from "@/components/projects/ProjectMotionPreview";
+import TripzyTravelPreview from "@/components/projects/TripzyTravelPreview";
+import F1RacingTelemetry from "@/components/projects/F1RacingTelemetry";
+import SpotifyDataReconstruction from "@/components/projects/SpotifyDataReconstruction";
 import { GithubIcon } from "@/components/ui/social-icons";
 import { cn } from "@/lib/utils";
+
+const PREVIEW_KEYS = {
+  tripzy: "tripzy",
+  rio: "rio",
+  "the-grid-experience": "theGridExperience",
+  "spotify-analytics": "spotify",
+};
+
 export function ProjectCard({ project }) {
     const [expanded, setExpanded] = useState(false);
     const panelId = useId();
+    const previewKey = PREVIEW_KEYS[project.slug] ?? "tripzy";
+    const firstImage = project.images?.[0];
+    const screenshot = typeof firstImage === "string" ? firstImage : firstImage?.src ?? project.image;
+    const previewStyle = {
+      position: "absolute",
+      inset: 0,
+      width: "100%",
+      height: "100%",
+      aspectRatio: "3 / 2",
+    };
     return (<article className="group/card flex h-full flex-col overflow-hidden rounded-md border border-line bg-surface/35 transition-all duration-500 hover:border-brand/30 hover:bg-surface/55">
       <div className="relative aspect-[3/2] w-full overflow-hidden bg-background">
-        <Image src={project.image} alt={project.imageAlt} fill sizes="(min-width: 1024px) 46vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.035]"/>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08090D]/70 via-transparent to-transparent opacity-70"/>
+        {previewKey === "tripzy" ? (
+          <TripzyTravelPreview screenshot={screenshot} alt={firstImage?.alt ?? project.imageAlt} style={previewStyle}/>
+        ) : previewKey === "theGridExperience" ? (
+          <F1RacingTelemetry className="project-motion-preview f1-telemetry-preview" images={project.images ?? []} coverPhoto={screenshot} style={previewStyle}/>
+        ) : previewKey === "spotify" ? (
+          <SpotifyDataReconstruction className="project-motion-preview spotify-data-preview" images={project.images ?? []} coverPhoto={screenshot} style={previewStyle}/>
+        ) : (
+          <ProjectMotionPreview
+            project={previewKey}
+            images={project.images ?? []}
+            interval={project.carousel?.interval}
+            style={previewStyle}
+          />
+        )}
 
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4 sm:p-5">
+        {previewKey === "spotify" ? (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20" style={{background:"linear-gradient(to top, var(--color-background) 0%, var(--color-background) 85%, transparent 100%)"}}/>
+        ) : null}
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between p-4 sm:p-5">
           <span className="rounded-full border border-white/10 bg-background/50 px-2.5 py-1 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-ink/80 backdrop-blur-sm">
             {project.category}
           </span>
@@ -21,11 +58,13 @@ export function ProjectCard({ project }) {
           </span>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 p-4 pb-11 sm:p-5 sm:pb-12">
           <div>
-            <p className="font-mono text-[0.52rem] uppercase tracking-[0.24em] text-white/50">
-              {project.year}
-            </p>
+            {project.year ? (
+              <p className="font-mono text-[0.52rem] uppercase tracking-[0.24em] text-white/50">
+                {project.year}
+              </p>
+            ) : null}
             <p className="mt-1 font-display text-xs uppercase tracking-[0.18em] text-ink/70">
               {project.subtitle}
             </p>
@@ -100,7 +139,9 @@ export function ProjectCard({ project }) {
                   Visit live project
                   <ArrowUpRight className="h-3 w-3"/>
                 </a>) : (<p className="mt-6 font-mono text-[0.52rem] uppercase tracking-[0.18em] text-muted/50">
-                  Research build · code available on GitHub
+                  {project.links.github
+                    ? "Code available on GitHub"
+                    : "Project links coming soon"}
                 </p>)}
             </div>
           </div>
