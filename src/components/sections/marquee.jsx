@@ -8,7 +8,7 @@ export function Marquee() {
             <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-muted/70">
               {item}
             </span>
-            <BrandMark className="h-3 w-3 shrink-0 text-brand/50" accent={false}/>
+            <BrandMark className="h-3 w-3 shrink-0" style={{filter: "brightness(0) saturate(100%) invert(16%) sepia(96%) saturate(7472%) hue-rotate(346deg) brightness(95%) contrast(110%)", opacity: 0.5}}/>
           </div>))}
       </div>
     </div>);
