@@ -3,6 +3,7 @@ import { ProfileMedia } from "@/components/about/profile-media";
 import { Crosshair, WebCorner } from "@/components/art/web-patterns";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { displayHeadings } from "@/lib/data/display-headings";
 import { siteConfig } from "@/lib/site";
 const infoCards = [
     {
@@ -47,7 +48,7 @@ export function About() {
 
       <div className="container-page">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading index="01" label="About" title={"Behind\nthe code."} className="max-w-3xl"/>
+          <SectionHeading index="01" label="About" title={"Behind\nthe code."} heading={displayHeadings.about} className="max-w-3xl"/>
           <Reveal className="shrink-0 lg:pb-3">
             <p className="max-w-xs font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] text-muted/60">
               Developer / Student

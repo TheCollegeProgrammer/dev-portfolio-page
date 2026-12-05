@@ -1,6 +1,7 @@
 import JourneyMemoryProtocol from "@/components/journey/JourneyMemoryProtocol";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { displayHeadings } from "@/lib/data/display-headings";
 
 export function Journey() {
   return (
@@ -16,6 +17,7 @@ export function Journey() {
             index="04"
             label="Journey"
             title={"The\njourney."}
+            heading={displayHeadings.journey}
             className="max-w-2xl"
           />
           <Reveal className="lg:pb-3">

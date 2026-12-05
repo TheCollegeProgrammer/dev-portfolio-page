@@ -3,6 +3,7 @@ import { ProjectCard } from "@/components/ui/project-card";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GithubIcon } from "@/components/ui/social-icons";
+import { displayHeadings } from "@/lib/data/display-headings";
 import { projects } from "@/lib/data/projects";
 import { siteConfig } from "@/lib/site";
 export function Projects() {
@@ -14,7 +15,7 @@ export function Projects() {
 
       <div className="container-page">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading index="02" label="Projects" title={"Selected\nwork."} className="max-w-3xl"/>
+          <SectionHeading index="02" label="Projects" title={"Selected\nwork."} heading={displayHeadings.projects} className="max-w-3xl"/>
           <Reveal className="lg:pb-3">
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-end">
               <p className="max-w-xs text-sm leading-relaxed text-muted lg:text-right">

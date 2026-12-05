@@ -4,6 +4,7 @@ import SpiderParticleCanvas from "@/components/contact/spider-particle-canvas";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/social-icons";
+import { displayHeadings } from "@/lib/data/display-headings";
 import { siteConfig } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 const channels = [
@@ -46,7 +47,7 @@ export function Contact() {
 
       <div className="container-page">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16">
-          <SectionHeading index="05" label="Contact" title={"Let's build\nsomething."} description="Have a project in mind, a problem worth solving, or just want to compare notes on building with AI? The inbox is open." className="max-w-4xl"/>
+          <SectionHeading index="05" label="Contact" title={"Let's build\nsomething."} heading={displayHeadings.contact} description="Have a project in mind, a problem worth solving, or just want to compare notes on building with AI? The inbox is open." className="max-w-4xl"/>
           <Reveal y={24} delay={0.08} className="mx-auto w-full max-w-[300px] lg:ml-auto lg:mr-0 lg:max-w-[340px]">
             <SpiderParticleCanvas />
           </Reveal>

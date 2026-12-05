@@ -1,6 +1,7 @@
 import ToolkitLivingCards from "@/components/skills/ToolkitLivingCards";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { displayHeadings } from "@/lib/data/display-headings";
 export function Skills() {
     return (<section id="skills" className="section-shell overflow-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -10,7 +11,7 @@ export function Skills() {
 
       <div className="container-page">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading index="03" label="Skills" title={"My\ntoolkit."} className="max-w-2xl"/>
+          <SectionHeading index="03" label="Skills" title={"My\ntoolkit."} heading={displayHeadings.skills} className="max-w-2xl"/>
           <Reveal className="lg:pb-3">
             <p className="max-w-xs text-sm leading-relaxed text-muted">
               No percentages. No invented proficiency bars. Just the tools I
