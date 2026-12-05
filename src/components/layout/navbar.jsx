@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { buttonVariants } from "@/components/ui/button";
+import { DisplayHeading } from "@/components/ui/display-heading";
+import { displayHeadings } from "@/lib/data/display-headings";
 import { gsap } from "@/lib/gsap";
 import { navigation } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -103,14 +105,12 @@ export function Navbar() {
             : "border-b border-transparent bg-transparent")}>
         <div className="container-page flex h-20 items-center justify-between gap-6">
           <a href="#home" onClick={onNavClick("home")} className="group flex min-h-11 shrink-0 items-center gap-3" aria-label="Devansh — back to top">
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/[0.025] transition-colors duration-300 group-hover:border-brand/60">
-              <BrandMark className="h-6 w-6 text-ink transition-transform duration-500 group-hover:-rotate-12"/>
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-[0.35rem] border border-line bg-white/[0.025] transition-colors duration-300 group-hover:border-brand/60">
+              <BrandMark className="h-8 w-8 transition-transform duration-500 group-hover:-rotate-12"/>
             </span>
-            <span className="flex flex-col">
-              <span className="whitespace-nowrap font-display text-sm font-semibold uppercase tracking-[0.24em] text-ink">
-                Devansh
-              </span>
-              <span className="whitespace-nowrap font-mono text-[0.55rem] uppercase tracking-[0.28em] text-muted">
+            <span className="flex flex-col gap-1">
+              <DisplayHeading {...displayHeadings.heroName} priority className="h-3 w-auto"/>
+              <span className="whitespace-nowrap font-mono text-[0.55rem] uppercase leading-none tracking-[0.24em] text-muted">
                 Portfolio / 26
               </span>
             </span>
