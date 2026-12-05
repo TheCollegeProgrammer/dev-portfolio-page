@@ -1,7 +1,9 @@
 "use client";
 import { ArrowUp, Mail } from "lucide-react";
 import { BrandMark } from "@/components/ui/brand-mark";
+import { DisplayHeading } from "@/components/ui/display-heading";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/social-icons";
+import { displayHeadings } from "@/lib/data/display-headings";
 import { navigation, siteConfig } from "@/lib/site";
 import { useSmoothScroll } from "./smooth-scroll";
 export function Footer() {
@@ -77,12 +79,14 @@ export function Footer() {
         </div>
 
         <div className="mt-16 border-t border-line pt-10">
-          <p className="font-display text-[clamp(1.9rem,6vw,5.2rem)] font-medium uppercase leading-[0.95] tracking-[-0.04em] text-ink/90">
-            Beyond the code.
-            <span className="block text-stroke text-ink/10">
-              Building what&apos;s next.
+          <h2>
+            <span className="block md:hidden">
+              <DisplayHeading {...displayHeadings.footerMobile} className="max-w-[20rem]"/>
             </span>
-          </p>
+            <span className="hidden md:block">
+              <DisplayHeading {...displayHeadings.footer}/>
+            </span>
+          </h2>
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-muted sm:flex-row sm:items-center sm:justify-between">

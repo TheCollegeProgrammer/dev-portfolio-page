@@ -5,7 +5,9 @@ import { WebCorner } from "@/components/art/web-patterns";
 import { HeroScene } from "@/components/hero/hero-scene";
 import { useSmoothScroll } from "@/components/layout/smooth-scroll";
 import { buttonVariants } from "@/components/ui/button";
+import { DisplayHeading } from "@/components/ui/display-heading";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/social-icons";
+import { displayHeadings } from "@/lib/data/display-headings";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { siteConfig } from "@/lib/site";
 const socialLinks = [
@@ -102,15 +104,15 @@ export function Hero() {
             </span>
           </div>
 
-          <h1 className="mt-6 font-display uppercase">
-            <span className="block overflow-hidden pb-2">
-              <span data-hero-line className="block whitespace-nowrap text-[clamp(3.3rem,10.5vw,8.75rem)] font-medium leading-[0.82] tracking-[-0.055em] text-ink">
-                Devansh
+          <h1 className="mt-6">
+            <span className="block overflow-hidden">
+              <span data-hero-line className="block will-change-transform">
+                <DisplayHeading {...displayHeadings.heroName} priority/>
               </span>
             </span>
-            <span className="mt-2 block overflow-hidden pb-1">
-              <span data-hero-line className="text-stroke block whitespace-nowrap pb-1 text-[clamp(1.55rem,4.6vw,4rem)] font-medium leading-[0.95] tracking-[-0.03em]">
-                Beyond the code.
+            <span className="mt-2 block overflow-hidden">
+              <span data-hero-line className="block will-change-transform">
+                <DisplayHeading {...displayHeadings.heroTagline}/>
               </span>
             </span>
           </h1>
